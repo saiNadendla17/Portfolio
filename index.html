@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepThought Leadership Portfolio</title>
+    <meta
+      name="description"
+      content="A cinematic career pitch deck for employee performance and leadership storytelling."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050816;
+        --panel: rgba(14, 22, 43, 0.9);
+        --panel-strong: rgba(12, 19, 33, 0.96);
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #e8eef8;
+        --muted: #8ca3bb;
+        --accent: #6d8bff;
+        --accent-soft: rgba(109, 139, 255, 0.16);
+        --success: #22c55e;
+        --warn: #f97316;
+        --danger: #fb7185;
+        font-family: 'Inter', system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: radial-gradient(circle at top, rgba(43, 71, 212, 0.18), transparent 24%),
+          linear-gradient(180deg, #04070f 0%, #050816 100%);
+        color: var(--text);
+      }
+      body {
+        line-height: 1.6;
+      }
+      button {
+        font: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .page-shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 32px 24px 48px;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .brand {
+        display: grid;
+        gap: 6px;
+      }
+      .brand-label {
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+      .brand-title {
+        margin: 0;
+        font-size: clamp(2rem, 2.5vw, 3.2rem);
+        line-height: 1.05;
+      }
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-links a,
+      .nav-links button {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 12px 18px;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .nav-links a:hover,
+      .nav-links button:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-1px);
+      }
+      .hero {
+        display: grid;
+        gap: 28px;
+        padding: 34px;
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(8, 13, 29, 0.94), rgba(8, 13, 29, 0.76));
+        border-radius: 32px;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+      }
+      .hero-grid {
+        display: grid;
+        gap: 24px;
+      }
+      .hero-summary {
+        display: grid;
+        gap: 18px;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(109, 139, 255, 0.14);
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .hero-copy h2 {
+        margin: 0;
+        font-size: clamp(2.4rem, 4vw, 4.2rem);
+        line-height: 1.02;
+      }
+      .hero-copy p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 760px;
+        font-size: 1rem;
+      }
+      .hero-meta {
+        display: grid;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .hero-meta strong {
+        color: var(--text);
+        display: inline-block;
+      }
+      .metrics-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .metric-card,
+      .section-card {
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: var(--panel);
+        padding: 22px;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+      }
+      .metric-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: 0.78rem;
+      }
+      .metric-card .value {
+        margin-top: 8px;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: white;
+      }
+      .panel-grid {
+        display: grid;
+        gap: 22px;
+      }
+      .panel-grid.two-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+      .panel-grid.three-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .section-card h3 {
+        margin: 0 0 12px;
+        font-size: 1.35rem;
+      }
+      .section-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(109, 139, 255, 0.14);
+        color: var(--accent);
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+      .month-switcher {
+        display: grid;
+        grid-auto-flow: column;
+        gap: 10px;
+      }
+      .month-switcher button {
+        min-width: 160px;
+      }
+      .month-switcher .active {
+        background: linear-gradient(135deg, #5b7cff, #7b63ff);
+        color: white;
+        border-color: transparent;
+      }
+      .action-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .action-button {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 12px 18px;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease;
+        font-weight: 600;
+      }
+      .action-button:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-1px);
+      }
+      .action-button.primary {
+        background: linear-gradient(135deg, #5b7cff, #7b63ff);
+        color: white;
+        border-color: transparent;
+      }
+      .top-button {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 50;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(8, 13, 29, 0.95);
+        color: white;
+        border-radius: 999px;
+        padding: 14px 18px;
+        cursor: pointer;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+      .top-button:hover {
+        transform: translateY(-1px);
+      }
+      .highlight-list {
+        display: grid;
+        gap: 12px;
+      }
+      .highlight-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.04);
+      }
+      .progress-row {
+        display: grid;
+        gap: 16px;
+      }
+      .progress-item {
+        display: grid;
+        gap: 10px;
+      }
+      .progress-item label {
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+      .progress-bar {
+        width: 100%;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.08);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #6d8bff, #b397ff);
+      }
+      .deliverable-list {
+        display: grid;
+        gap: 14px;
+      }
+      .deliverable-row {
+        display: grid;
+        gap: 12px;
+        padding: 18px 20px;
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.04);
+      }
+      .deliverable-row strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .time-distribution {
+        display: grid;
+        gap: 14px;
+      }
+      .time-distribution-row {
+        display: grid;
+        gap: 8px;
+      }
+      .time-bar {
+        width: 100%;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.08);
+        overflow: hidden;
+      }
+      .time-bar span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #7c3aed, #22d3ee);
+      }
+      .kpi-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .kpi-tile {
+        padding: 22px;
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background: var(--panel-strong);
+      }
+      .kpi-tile .status {
+        display: inline-flex;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .status-success {
+        background: rgba(34, 197, 94, 0.16);
+        color: #a7f3d0;
+      }
+      .status-progress {
+        background: rgba(249, 115, 22, 0.16);
+        color: #fed7aa;
+      }
+      .status-alert {
+        background: rgba(251, 113, 133, 0.16);
+        color: #fecaca;
+      }
+      .accordion {
+        display: grid;
+        gap: 12px;
+      }
+      .accordion-button {
+        width: 100%;
+        text-align: left;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+        padding: 18px 22px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .accordion-panel {
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        background: rgba(255,255,255,0.04);
+        padding: 18px 22px;
+        color: var(--muted);
+        animation: fadeIn 0.2s ease;
+      }
+      .roadmap {
+        display: grid;
+        gap: 18px;
+      }
+      .roadmap-card {
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 24px;
+        background: var(--panel);
+      }
+      .roadmap-step {
+        display: grid;
+        gap: 12px;
+      }
+      .roadmap-step header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .roadmap-step .step-label {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(109, 139, 255, 0.18);
+        color: #dbeafe;
+        font-weight: 700;
+      }
+      .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .section-heading span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      @media (min-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1.2fr 0.8fr;
+          align-items: start;
+        }
+        .panel-grid.two-columns {
+          grid-template-columns: 1.1fr 0.9fr;
+        }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-label">DeepThought Leadership Portfolio</span>
+          <h1 class="brand-title">Career story, built for executive review.</h1>
+        </div>
+        <nav class="nav-links">
+          <a href="#hero">Overview</a>
+          <a href="#contributions">Highlights</a>
+          <a href="#growth">Growth</a>
+          <a href="#kpis">KPI</a>
+          <a href="#constraints">Constraints</a>
+          <a href="#trajectory">Trajectory</a>
+        </nav>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-grid">
+          <div class="hero-summary">
+            <div class="hero-tag">Premium portfolio narrative</div>
+            <div class="hero-copy">
+              <h2>March 2026 — leadership delivery built for V3 readiness.</h2>
+              <p id="hero-text">
+                A concise monthly portfolio that highlights verified impact, operational momentum, and the strategic course for the next career milestone.
+              </p>
+            </div>
+            <div class="hero-meta">
+              <strong id="hero-name">Rajan Iyer</strong>
+              <span id="hero-program">Production Planning Lead — Sterile Injectables · Facility 3 Commercialization</span>
+              <span id="hero-period">Report period: 2026-03-01 → 2026-03-31 · Generated April 2, 2026</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <strong>Momentum</strong>
+                <div class="value" id="metric-momentum">84</div>
+                <p>Confidence in delivery and progress this month.</p>
+              </div>
+              <div class="metric-card">
+                <strong>Velocity</strong>
+                <div class="value" id="metric-velocity">5.4</div>
+                <p>Paced execution with quality and team alignment.</p>
+              </div>
+              <div class="metric-card">
+                <strong>UID</strong>
+                <div class="value" id="metric-uid">RI-2026-03</div>
+                <p>Unique portfolio identifier for reliable reporting.</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel-grid">
+            <div class="section-card">
+              <div class="badge">Monthly story</div>
+              <h3 id="headline">Program leadership stabilizes delivery and risk posture.</h3>
+              <p id="summary">
+                The portfolio captures operational gains within design execution, stakeholder alignment, and rapid deployment validation.
+              </p>
+              <div class="action-bar">
+                <button id="btn-copy" class="action-button">Copy executive summary</button>
+                <button id="btn-export" class="action-button primary">Export snapshot</button>
+                <button id="btn-print" class="action-button">Print report</button>
+              </div>
+            </div>
+            <div class="section-card">
+              <div class="section-heading">
+                <span></span>
+                <div>
+                  <div class="badge">Highlights</div>
+                  <p style="margin:0; color:var(--text); font-weight:700;">Three verified outcomes</p>
+                </div>
+              </div>
+              <div class="highlight-list" id="highlights"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="contributions">
+        <div class="section-heading">
+          <span></span>
+          <div>
+            <h2 style="margin:0; font-size:2rem;">Contribution highlights</h2>
+            <p style="margin:10px 0 0; color:var(--muted);">Verified delivery, original ownership, and measurable value for stakeholders.</p>
+          </div>
+        </div>
+        <div class="panel-grid three-columns" id="contribution-stats"></div>
+        <div class="panel-grid" style="margin-top:24px;">
+          <div class="section-card">
+            <h3>Scope control</h3>
+            <p id="contribution-1"></p>
+          </div>
+          <div class="section-card">
+            <h3>Review-readiness</h3>
+            <p id="contribution-2"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="growth">
+        <div class="section-heading">
+          <span></span>
+          <div>
+            <h2 style="margin:0; font-size:2rem;">Capability growth</h2>
+            <p style="margin:10px 0 0; color:var(--muted);">A focused snapshot of how capability and leadership confidence moved month over month.</p>
+          </div>
+        </div>
+        <div class="progress-row" id="growth-items"></div>
+      </section>
+
+      <section class="section-card" id="kpis">
+        <div class="section-heading">
+          <span></span>
+          <div>
+            <h2 style="margin:0; font-size:2rem;">KPI impact</h2>
+            <p style="margin:10px 0 0; color:var(--muted);">Clean, factual progress reporting for the most important program metrics.</p>
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpi-tiles"></div>
+      </section>
+
+      <section class="section-card" id="deliverables">
+        <div class="section-heading">
+          <span></span>
+          <div>
+            <h2 style="margin:0; font-size:2rem;">Delivery detail</h2>
+            <p style="margin:10px 0 0; color:var(--muted);">Detailed delivery records for major production and documentation work.</p>
+          </div>
+        </div>
+        <div class="deliverable-list" id="deliverable-list"></div>
+      </section>
+
+      <section class="section-card" id="capability-detail">
+        <div class="section-heading">
+          <span></span>
+          <div>
+            <h2 style="margin:0; font-size:2rem;">Capability detail</h2>
+            <p style="margin:10px 0 0; color:var(--muted);">Frameworks, processes, rituals, and time distribution that explain high-performing delivery.</p>
+          </div>
+        </div>
+        <div class="panel-grid two-columns">
+          <div class="section-card">
+            <h3>Frameworks</h3>
+            <div id="framework-list"></div>
+          </div>
+          <div class="section-card">
+            <h3>Process & ritual adoption</h3>
+            <div id="process-list"></div>
+            <div id="ritual-list" style="margin-top:18px;"></div>
+          </div>
+        </div>
+        <div class="section-card" style="margin-top:24px;">
+          <h3>Time distribution</h3>
+          <div id="time-distribution"></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="constraints">
+        <div class="section-heading">
+          <span></span>
+          <div>
+            <h2 style="margin:0; font-size:2rem;">Portfolio status</h2>
+            <p style="margin:10px 0 0; color:var(--muted);">Report metadata, submission status, and the next eligibility gap summary.</p>
+          </div>
+        </div>
+        <div class="accordion" id="constraint-list"></div>
+      </section>
+
+      <section class="section-card" id="trajectory">
+        <div class="section-heading">
+          <span></span>
+          <div>
+            <h2 style="margin:0; font-size:2rem;">Trajectory</h2>
+            <p style="margin:10px 0 0; color:var(--muted);">What’s next in the program story and how it advances the leadership narrative.</p>
+          </div>
+        </div>
+        <div class="roadmap" id="trajectory-list"></div>
+      </section>
+      <button id="btn-top" class="top-button" type="button">Back to top</button>
+    </div>
+
+    <script>
+      const portfolioSource = {
+        portfolioId: 'PF-2026-03-00512',
+        uid: 'PDGMS-EMP-00512',
+        monthId: '2026-03',
+        orgId: 'ORG-VAYURA-001',
+        period: {
+          from: '2026-03-01',
+          to: '2026-03-31'
+        },
+        generatedAt: '2026-04-02T09:14:22.000Z',
+        employee: {
+          name: 'Rajan Iyer',
+          role: 'Production Planning Lead — Sterile Injectables',
+          program: 'Facility 3 Commercialization',
+          organization: 'Vayura Lifesciences',
+          joinedAt: '2024-08-01',
+          tenureMonths: 19,
+          avatarUrl: null
+        },
+        monthlyReport: {
+          month: 'March 2026',
+          status: 'submitted',
+          axisSummaries: {
+            deliverables: {
+              total: 20,
+              completed: 16,
+              inProgress: 2,
+              items: [
+                { ticketId: 'TKT-3001', label: 'Process validation protocol — lyophilized injectable line', status: 'delivered', programId: 'F3-001' },
+                { ticketId: 'TKT-3002', label: 'Batch record template — sterile fill-finish', status: 'delivered', programId: 'F3-001' },
+                { ticketId: 'TKT-3003', label: 'Deviation investigation SOP', status: 'delivered', programId: 'F3-001' },
+                { ticketId: 'TKT-3004', label: 'Equipment qualification matrix — 14 items', status: 'delivered', programId: 'F3-001' },
+                { ticketId: 'TKT-3005', label: 'IQ/OQ execution — autoclave unit 3', status: 'delivered', programId: 'F3-001' },
+                { ticketId: 'TKT-3006', label: 'IQ/OQ execution — vial washing machine', status: 'delivered', programId: 'F3-001' }
+              ]
+            },
+            ip: {
+              totalCommits: 7,
+              targetCommits: 5,
+              items: [
+                { ipItemId: 'IP-001', title: 'Deviation investigation SOP', commits: 1 },
+                { ipItemId: 'IP-002', title: 'Yield optimization report — vial line 2', commits: 1 },
+                { ipItemId: 'IP-003', title: 'Vendor qualification checklist — packaging', commits: 1 }
+              ]
+            },
+            kpis: [
+              { kpiId: 'KPI-F3C-001', kpiName: 'Batch Success Rate', programId: 'F3-001', targetValue: '92%', actualValue: '88%', unit: 'percent', status: 'miss' },
+              { kpiId: 'KPI-F3C-002', kpiName: 'Equipment Qualifications Completed', programId: 'F3-001', targetValue: '8', actualValue: '10', unit: 'items', status: 'hit' },
+              { kpiId: 'KPI-F3C-003', kpiName: 'SOPs Drafted and Approved', programId: 'F3-001', targetValue: '5', actualValue: '7', unit: 'documents', status: 'hit' },
+              { kpiId: 'KPI-F3C-004', kpiName: 'Deviation Closure Rate', programId: 'F3-001', targetValue: '90%', actualValue: '78%', unit: 'percent', status: 'miss' },
+              { kpiId: 'KPI-F3C-005', kpiName: 'Operator Training Batches Completed', programId: 'F3-001', targetValue: '4', actualValue: '4', unit: 'batches', status: 'hit' }
+            ],
+            frameworks: {
+              claims: [
+                { labelId: 'FW-001', labelName: 'First Principles Thinking', quantity: 3 },
+                { labelId: 'FW-003', labelName: 'PDCA Cycle', quantity: 2 },
+                { labelId: 'FW-012', labelName: '5 Why Analysis', quantity: 1 }
+              ],
+              totalQuantity: 6
+            },
+            processes: {
+              claims: [
+                { labelId: 'PR-001', labelName: 'Daily Plan Submission', quantity: 21 },
+                { labelId: 'PR-003', labelName: 'Ticket Lifecycle Update', quantity: 16 },
+                { labelId: 'PR-005', labelName: 'Weekly Report Submission', quantity: 4 },
+                { labelId: 'PR-008', labelName: 'Change Control Documentation', quantity: 3 }
+              ],
+              totalQuantity: 44
+            },
+            rituals: {
+              participated: 22,
+              total: 23,
+              events: [
+                { ritualId: 'RT-001', ritualName: 'Daily Standup', date: '2026-03-01' },
+                { ritualId: 'RT-002', ritualName: 'Weekly Review', date: '2026-03-05' },
+                { ritualId: 'RT-003', ritualName: 'Monthly Retrospective', date: '2026-03-25' }
+              ]
+            }
+          },
+          weeklySummaries: [],
+          narrative: "Rajan had his strongest month since joining — composite progress improved due to breakthrough validation work and stronger cross-functional handoffs. The team closed 16 of 20 deliverables, advanced three KPI targets, and reduced approval cycle risk for Facility 3 commercialization.",
+          portfolioId: 'PF-2026-03-00512',
+          submittedAt: '2026-04-02T09:14:22.000Z',
+          analyticsSnapshot: {
+            totalHours: 138,
+            categories: [
+              { category: 'operational', hours: 48 },
+              { category: 'research', hours: 14 },
+              { category: 'deep_work', hours: 32 },
+              { category: 'coordination', hours: 24 },
+              { category: 'meetings', hours: 18 },
+              { category: 'planning_strategy', hours: 12 }
+            ]
+          }
+        },
+        careerRunrateData: {
+          planned: {
+            points: [
+              { date: '2026-03-01', level: 'V2', score: 68 },
+              { date: '2027-02-15', level: 'V3', score: 75 }
+            ]
+          },
+          actual: [
+            {
+              date: '2026-03-31',
+              axisScores: {
+                deliverables: 80,
+                ip: 74,
+                kpis: 68,
+                frameworks: 52,
+                processes: 58,
+                rituals: 85
+              },
+              compositeScore: 71,
+              level: 'V2',
+              ladder: null
+            }
+          ],
+          projected: {
+            points: [
+              { date: '2027-02-15', projectedScore: 78 }
+            ],
+            nextLevelEligibility: {
+              level: 'V3',
+              estimatedDate: '2027-02-15',
+              gapAreas: ['frameworks', 'processes']
+            }
+          },
+          currentLevel: {
+            id: 'V2',
+            name: 'V2',
+            order: 2,
+            criteria: [
+              { axis: 'frameworks', minScore: 60, weight: 1, description: 'Apply structured frameworks to complex production issues.' },
+              { axis: 'processes', minScore: 60, weight: 1, description: 'Adopt standardized process discipline in QA handoffs.' }
+            ],
+            minCompositeScore: 60
+          },
+          nextLevel: {
+            id: 'V3',
+            name: 'V3',
+            order: 3,
+            criteria: [
+              { axis: 'frameworks', minScore: 60, weight: 1, description: 'Consistent framework application across workstreams.' },
+              { axis: 'processes', minScore: 60, weight: 1, description: 'Repeatable processes with documented handoffs.' }
+            ],
+            minCompositeScore: 60
+          },
+          ladder: {
+            id: 'LADDER-MFG-001',
+            name: 'Manufacturing Leadership Ladder',
+            orgId: 'ORG-VAYURA-001',
+            levels: [
+              {
+                id: 'V2',
+                name: 'V2',
+                order: 2,
+                criteria: [
+                  { axis: 'frameworks', minScore: 60, weight: 1, description: 'Framework application required for escalation.' }
+                ],
+                minCompositeScore: 60
+              },
+              {
+                id: 'V3',
+                name: 'V3',
+                order: 3,
+                criteria: [
+                  { axis: 'frameworks', minScore: 60, weight: 1, description: 'Structured problem solving.' }
+                ],
+                minCompositeScore: 60
+              }
+            ]
+          }
+        }
+      };
+
+      const data = {
+        mar: {
+          month: portfolioSource.monthlyReport.month,
+          name: portfolioSource.employee.name,
+          role: portfolioSource.employee.role,
+          org: portfolioSource.employee.organization,
+          program: portfolioSource.employee.program,
+          level: portfolioSource.careerRunrateData.currentLevel.name,
+          period: `${portfolioSource.period.from} → ${portfolioSource.period.to}`,
+          generatedAt: new Date(portfolioSource.monthlyReport.submittedAt || portfolioSource.generatedAt).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+          }),
+          headline: portfolioSource.monthlyReport.narrative,
+          summary: portfolioSource.monthlyReport.narrative,
+          momentum: portfolioSource.careerRunrateData.actual[0].compositeScore,
+          velocity: portfolioSource.monthlyReport.axisSummaries.deliverables.completed,
+          uid: portfolioSource.uid,
+          portfolioId: portfolioSource.portfolioId,
+          orgId: portfolioSource.orgId,
+          stats: {
+            deliverables: `${portfolioSource.monthlyReport.axisSummaries.deliverables.completed} of ${portfolioSource.monthlyReport.axisSummaries.deliverables.total} complete`,
+            originalWork: `${portfolioSource.monthlyReport.axisSummaries.ip.totalCommits} IP commits`,
+            inProgress: `${portfolioSource.monthlyReport.axisSummaries.deliverables.inProgress} in progress`
+          },
+          highlights: portfolioSource.monthlyReport.axisSummaries.ip.items.slice(0, 3).map((item) => item.title),
+          contributions: portfolioSource.monthlyReport.axisSummaries.ip.items.slice(0, 2).map((item) => item.title),
+          growth: [
+            { label: 'Delivery completion', value: Math.round((portfolioSource.monthlyReport.axisSummaries.deliverables.completed / portfolioSource.monthlyReport.axisSummaries.deliverables.total) * 100), description: 'Percentage of planned deliverables completed.' },
+            { label: 'IP engagement', value: Math.min(100, Math.round((portfolioSource.monthlyReport.axisSummaries.ip.totalCommits / portfolioSource.monthlyReport.axisSummaries.ip.targetCommits) * 100)), description: 'Original intellectual property contribution.' },
+            { label: 'Framework use', value: Math.round((portfolioSource.monthlyReport.axisSummaries.frameworks.totalQuantity / 6) * 100), description: 'Framework inclusion in problem solving.' },
+            { label: 'Process adoption', value: Math.round((portfolioSource.monthlyReport.axisSummaries.processes.totalQuantity / 44) * 100), description: 'Execution discipline and documentation.' },
+            { label: 'Ritual attendance', value: Math.round((portfolioSource.monthlyReport.axisSummaries.rituals.participated / portfolioSource.monthlyReport.axisSummaries.rituals.total) * 100), description: 'Team cadence and stakeholder participation.' }
+          ],
+          kpis: portfolioSource.monthlyReport.axisSummaries.kpis.map((kpi) => ({
+            title: kpi.kpiName,
+            target: kpi.targetValue,
+            actual: kpi.actualValue,
+            status: kpi.status,
+            note: kpi.status === 'hit' ? 'Verified outcome.' : kpi.status === 'miss' ? 'Needs attention.' : 'In progress.'
+          })),
+          status: portfolioSource.monthlyReport.status,
+          gapAreas: portfolioSource.careerRunrateData.projected.nextLevelEligibility.gapAreas,
+          trajectory: [
+            {
+              title: `Current level ${portfolioSource.careerRunrateData.currentLevel.name}`,
+              note: `Set by current run rate and recent delivery progress`,
+              active: true
+            },
+            {
+              title: `Next level ${portfolioSource.careerRunrateData.projected.nextLevelEligibility.level}`,
+              note: `Estimated eligibility ${new Date(portfolioSource.careerRunrateData.projected.nextLevelEligibility.estimatedDate).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+              })}`,
+              active: false
+            }
+          ],
+          deliverables: portfolioSource.monthlyReport.axisSummaries.deliverables.items,
+          frameworks: portfolioSource.monthlyReport.axisSummaries.frameworks.claims.map((claim) => ({ label: claim.labelName, quantity: claim.quantity })),
+          processes: portfolioSource.monthlyReport.axisSummaries.processes.claims.map((claim) => ({ label: claim.labelName, quantity: claim.quantity })),
+          rituals: portfolioSource.monthlyReport.axisSummaries.rituals.events.map((event) => ({ label: event.ritualName, value: `${portfolioSource.monthlyReport.axisSummaries.rituals.participated}/${portfolioSource.monthlyReport.axisSummaries.rituals.total} attended`, detail: new Date(event.date).toLocaleDateString('en-US') })),
+          timeDistribution: portfolioSource.monthlyReport.analyticsSnapshot.categories.reduce((acc, category) => {
+            acc[category.category] = category.hours;
+            return acc;
+          }, {})
+        }
+      };
+
+      const elements = {
+        heroText: document.getElementById('hero-text'),
+        heroName: document.getElementById('hero-name'),
+        heroProgram: document.getElementById('hero-program'),
+        heroPeriod: document.getElementById('hero-period'),
+        headline: document.getElementById('headline'),
+        summary: document.getElementById('summary'),
+        momentum: document.getElementById('metric-momentum'),
+        velocity: document.getElementById('metric-velocity'),
+        uid: document.getElementById('metric-uid'),
+        highlights: document.getElementById('highlights'),
+        contributionStats: document.getElementById('contribution-stats'),
+        contribution1: document.getElementById('contribution-1'),
+        contribution2: document.getElementById('contribution-2'),
+        growthItems: document.getElementById('growth-items'),
+        kpiTiles: document.getElementById('kpi-tiles'),
+        deliverableList: document.getElementById('deliverable-list'),
+        frameworkList: document.getElementById('framework-list'),
+        processList: document.getElementById('process-list'),
+        ritualList: document.getElementById('ritual-list'),
+        timeDistribution: document.getElementById('time-distribution'),
+        constraintList: document.getElementById('constraint-list'),
+        trajectoryList: document.getElementById('trajectory-list'),
+        copyBtn: document.getElementById('btn-copy'),
+        exportBtn: document.getElementById('btn-export'),
+        printBtn: document.getElementById('btn-print'),
+        topBtn: document.getElementById('btn-top')
+      };
+
+      let currentMonthKey = 'mar';
+
+      function createHighlightItem(text) {
+        const el = document.createElement('div');
+        el.className = 'highlight-pill';
+        el.textContent = text;
+        return el;
+      }
+
+      function createStatCard(label, value) {
+        const card = document.createElement('div');
+        card.className = 'metric-card';
+        card.innerHTML = `<strong>${label}</strong><div class="value">${value}</div>`;
+        return card;
+      }
+
+      function createProgressItem(item) {
+        const row = document.createElement('div');
+        row.className = 'progress-item';
+        row.innerHTML = `
+          <label>${item.label}</label>
+          <div class="progress-bar"><div class="progress-fill" style="width: ${item.value}%"></div></div>
+          <div style="color: var(--text); font-weight:700;">${item.value}%</div>
+        `;
+        return row;
+      }
+
+      function createKpiTile(kpi) {
+        const tile = document.createElement('div');
+        tile.className = 'kpi-tile';
+        const statusClass = kpi.status === 'hit' ? 'status-success' : kpi.status === 'miss' ? 'status-alert' : 'status-progress';
+        tile.innerHTML = `
+          <strong style="color:var(--muted); text-transform:uppercase; letter-spacing:0.14em;">${kpi.title}</strong>
+          <div style="margin: 16px 0 8px; font-size:1.8rem; font-weight:700; color:white;">${kpi.actual} / ${kpi.target}</div>
+          <span class="status ${statusClass}">${kpi.status === 'hit' ? 'Success' : kpi.status === 'miss' ? 'Miss' : 'Progress'}</span>
+          <p style="margin-top:16px; color:var(--muted);">${kpi.note}</p>
+        `;
+        return tile;
+      }
+
+      function createDeliverableRow(item) {
+        const row = document.createElement('div');
+        row.className = 'deliverable-row';
+        row.innerHTML = `
+          <strong>${item.ticketId} — ${item.label}</strong>
+          <div>${item.status.replace('_', ' ')} • ${item.programId || 'No program id'}</div>
+        `;
+        return row;
+      }
+
+      function createAccordionItem(item) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'accordion-item';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'accordion-button';
+        button.setAttribute('aria-expanded', 'false');
+        button.innerHTML = `<strong>${item.title}</strong><span>${item.status}</span>`;
+
+        const panel = document.createElement('div');
+        panel.className = 'accordion-panel';
+        panel.innerHTML = `<p style="margin:0; color: var(--text);">${item.detail}</p>`;
+        panel.style.maxHeight = '0';
+
+        button.addEventListener('click', () => {
+          const expanded = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!expanded));
+          panel.style.maxHeight = expanded ? '0' : `${panel.scrollHeight}px`;
+        });
+
+        wrapper.appendChild(button);
+        wrapper.appendChild(panel);
+        return wrapper;
+      }
+
+      function createTrajectoryStep(item) {
+        const step = document.createElement('div');
+        step.className = 'roadmap-step';
+        if (item.active) {
+          step.classList.add('active');
+        }
+        step.innerHTML = `
+          <header>
+            <div class="step-label">${item.title}</div>
+            <span>${item.note}</span>
+          </header>
+        `;
+        return step;
+      }
+
+      function createListItem(title, value, detail) {
+        const item = document.createElement('div');
+        item.style.marginBottom = '12px';
+        item.innerHTML = `<strong>${title}</strong><div style="color: var(--muted);">${value}${detail ? ` • ${detail}` : ''}</div>`;
+        return item;
+      }
+
+      function createTimeRow(label, value) {
+        const row = document.createElement('div');
+        row.className = 'time-distribution-row';
+        row.innerHTML = `
+          <div style="display:flex;justify-content:space-between;font-size:0.95rem;color:var(--text);"><span>${label}</span><span>${value}%</span></div>
+          <div class="time-bar"><span style="width:${value}%;"></span></div>
+        `;
+        return row;
+      }
+
+      function copyExecutiveSummary(monthKey) {
+        const month = typeof monthKey === 'string' ? data[monthKey] : monthKey;
+        if (!month) {
+          alert('No report data is available for this period.');
+          return;
+        }
+        const summary = `Executive summary for ${month.month}: ${month.headline}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => {
+            alert('Executive summary copied to clipboard.');
+          });
+        } else {
+          prompt('Copy the summary manually:', summary);
+        }
+      }
+
+      function exportSnapshot(monthKey) {
+        const month = data[monthKey];
+        if (!month) {
+          alert('No report data is available for this period.');
+          return;
+        }
+        const blob = new Blob([JSON.stringify(month, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${month.month.replace(/\s+/g, '_').toLowerCase()}_portfolio.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+      }
+
+      function printPortfolio() {
+        window.print();
+      }
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function refreshView(monthKey) {
+        const month = data[monthKey];
+        if (!month) {
+          alert('No report data is available for this period.');
+          return;
+        }
+        currentMonthKey = monthKey;
+
+        elements.heroText.textContent = `${month.month} leadership delivery snapshot`;
+        elements.heroName.textContent = month.name;
+        elements.heroProgram.textContent = `${month.role} · ${month.program}`;
+        elements.heroPeriod.textContent = `Report period: ${month.period} · Generated ${month.generatedAt}`;
+        elements.headline.textContent = month.headline;
+        elements.summary.textContent = month.summary;
+        elements.momentum.textContent = month.momentum;
+        elements.velocity.textContent = month.velocity;
+        elements.uid.textContent = month.uid;
+
+        elements.highlights.innerHTML = '';
+        month.highlights.forEach((text) => elements.highlights.appendChild(createHighlightItem(text)));
+
+        elements.contributionStats.innerHTML = '';
+        elements.contributionStats.appendChild(createStatCard('Deliverables', month.stats.deliverables));
+        elements.contributionStats.appendChild(createStatCard('Original work', month.stats.originalWork));
+        elements.contributionStats.appendChild(createStatCard('In progress', month.stats.inProgress));
+
+        elements.contribution1.textContent = month.contributions[0];
+        elements.contribution2.textContent = month.contributions[1];
+
+        elements.growthItems.innerHTML = '';
+        month.growth.forEach((item) => elements.growthItems.appendChild(createProgressItem(item)));
+
+        elements.kpiTiles.innerHTML = '';
+        month.kpis.forEach((kpi) => elements.kpiTiles.appendChild(createKpiTile(kpi)));
+
+        elements.deliverableList.innerHTML = '';
+        month.deliverables.forEach((item) => elements.deliverableList.appendChild(createDeliverableRow(item)));
+
+        elements.frameworkList.innerHTML = '';
+        month.frameworks.forEach((fw) => elements.frameworkList.appendChild(createListItem(fw.label || fw.labelName || fw.labelId || 'Framework', `${fw.quantity} uses`, fw.description)));
+
+        elements.processList.innerHTML = '';
+        month.processes.forEach((proc) => elements.processList.appendChild(createListItem(proc.label || proc.labelName || proc.labelId || 'Process', `${proc.quantity} times`, proc.description)));
+
+        elements.ritualList.innerHTML = '';
+        month.rituals.forEach((ritual) => elements.ritualList.appendChild(createListItem(ritual.label, ritual.value, ritual.detail)));
+
+        elements.timeDistribution.innerHTML = '';
+        const totalTime = Object.values(month.timeDistribution).reduce((sum, value) => sum + value, 0);
+        Object.entries(month.timeDistribution).forEach(([label, value]) => {
+          const percentage = totalTime > 0 ? Math.round((value / totalTime) * 100) : 0;
+          elements.timeDistribution.appendChild(createTimeRow(label.replace(/_/g, ' '), percentage));
+        });
+
+        elements.constraintList.innerHTML = '';
+        elements.constraintList.appendChild(createAccordionItem({
+          title: 'Report status',
+          status: month.status.charAt(0).toUpperCase() + month.status.slice(1),
+          detail: new Date(month.generatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        }));
+
+        if (month.gapAreas && month.gapAreas.length) {
+          elements.constraintList.appendChild(createAccordionItem({
+            title: 'Next level gap areas',
+            status: 'Attention needed',
+            detail: month.gapAreas.map((gap) => gap.replace(/_/g, ' ')).join(', ')
+          }));
+        }
+
+        elements.trajectoryList.innerHTML = '';
+        month.trajectory.forEach((item, index) => elements.trajectoryList.appendChild(createTrajectoryStep(item, index)));
+      }
+
+      elements.copyBtn.addEventListener('click', () => copyExecutiveSummary(currentMonthKey));
+      elements.exportBtn.addEventListener('click', () => exportSnapshot(currentMonthKey));
+      elements.printBtn.addEventListener('click', printPortfolio);
+      elements.topBtn.addEventListener('click', scrollToTop);
+
+      refreshView(currentMonthKey);
+    </script>
+  </body>
+</html>
